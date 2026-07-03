@@ -23,6 +23,14 @@ body.modal-open{overflow:hidden}
 .site-flash ul{margin:8px 0 0;padding-left:20px}
 
 .contact-panel-with-form{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(420px,1.1fr)!important;gap:40px!important;align-items:start!important}
+
+/* Admin-controlled contact section background image. */
+.contact-panel-with-form{
+  background-image:linear-gradient(135deg,rgba(143,47,56,.72),rgba(182,128,57,.66)),var(--contact-bg-image,url('/contact-background-image'))!important;
+  background-position:center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+}
 .contact-form{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px}
 .contact-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .contact-form label{display:block;margin-bottom:14px}
@@ -1156,3 +1164,32 @@ main,
 .admin-nav-section:not([open]) .admin-subnav{
   display:none!important;
 }
+
+/* 2026-07-03: public menu typography updated to match the elegant serif heading style. */
+.nav-menu-link{
+  font-family:"Cormorant Garamond",serif!important;
+  font-size:21px!important;
+  font-weight:700!important;
+  line-height:1!important;
+  letter-spacing:.01em!important;
+  color:#38251c!important;
+}
+.nav-cta{
+  font-family:"Cormorant Garamond",serif!important;
+  font-size:21px!important;
+  font-weight:700!important;
+  line-height:1!important;
+  letter-spacing:.01em!important;
+}
+@media(max-width:980px){
+  .nav-menu-link{
+    font-size:25px!important;
+    line-height:1.08!important;
+  }
+}
+@media(max-width:640px){
+  .nav-menu-link{
+    font-size:23px!important;
+  }
+}
+

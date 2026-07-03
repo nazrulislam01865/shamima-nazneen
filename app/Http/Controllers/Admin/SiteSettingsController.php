@@ -27,12 +27,22 @@ class SiteSettingsController extends Controller
         try {
             $settings = SiteSetting::current();
             $data = $request->safe()->except([
-                'logo', 'favicon', 'remove_logo', 'remove_favicon', 'logo_media_id', 'favicon_media_id',
+                'logo', 'footer_logo', 'contact_background', 'favicon',
+                'remove_logo', 'remove_footer_logo', 'remove_contact_background', 'remove_favicon',
+                'logo_media_id', 'footer_logo_media_id', 'contact_background_media_id', 'favicon_media_id',
             ]);
 
             $data['logo_path'] = $this->resolveLibraryImage(
                 $request, 'logo', 'remove_logo', 'logo_media_id', 'site', $settings->logo_path,
                 $request->input('site_name').' logo', 'Brand Identity', 'Website logo is not available.'
+            );
+            $data['footer_logo_path'] = $this->resolveLibraryImage(
+                $request, 'footer_logo', 'remove_footer_logo', 'footer_logo_media_id', 'site', $settings->footer_logo_path,
+                $request->input('site_name').' footer logo', 'Brand Identity', 'Footer logo is not available.'
+            );
+            $data['contact_background_path'] = $this->resolveLibraryImage(
+                $request, 'contact_background', 'remove_contact_background', 'contact_background_media_id', 'site', $settings->contact_background_path,
+                $request->input('site_name').' contact background', 'Contact Section', 'Contact background is not available.'
             );
             $data['favicon_path'] = $this->resolveLibraryImage(
                 $request, 'favicon', 'remove_favicon', 'favicon_media_id', 'site', $settings->favicon_path,

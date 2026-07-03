@@ -8,10 +8,16 @@
         'contact_captcha_question' => $left.' + '.$right,
         'contact_captcha_answer' => $left + $right,
     ]);
+
+    // Use a stable dynamic background endpoint.
+    // The endpoint reads the latest admin-selected image directly from the database,
+    // so the contact background changes immediately after saving from admin.
+    $contactBackgroundVersion = optional($siteSettings->updated_at)->timestamp ?: time();
+    $contactBackgroundStyle = "--contact-bg-image:url('".route('contact.background', ['v' => $contactBackgroundVersion])."');";
 ?>
 <section class="contact-band" id="contact">
     <div class="container">
-        <div class="contact-panel contact-panel-with-form">
+        <div class="contact-panel contact-panel-with-form" style="<?php echo e($contactBackgroundStyle); ?>">
             <div>
                 <?php if($section->eyebrow): ?><div class="section-label" style="color:#fff"><?php echo e($section->eyebrow); ?></div><?php endif; ?>
                 <h2><?php echo e($section->title); ?></h2>

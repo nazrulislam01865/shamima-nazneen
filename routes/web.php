@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\WorkCategoryController as AdminWorkCategoryContro
 use App\Http\Controllers\Admin\WorkController as AdminWorkController;
 use App\Http\Controllers\BiographyController;
 use App\Http\Controllers\ContactInquiryController;
+use App\Http\Controllers\ContactBackgroundController;
 use App\Http\Controllers\CustomPageController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
@@ -34,6 +35,7 @@ Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index
 Route::get('/videos', [GalleryController::class, 'videos'])->name('videos.index');
 Route::get('/pages/{customPage:slug}', [CustomPageController::class, 'show'])->name('pages.show');
 Route::get('/media/{path}', MediaFileController::class)->where('path', '.*')->name('media.public');
+Route::get('/contact-background-image', ContactBackgroundController::class)->name('contact.background');
 Route::post('/contact-inquiries', [ContactInquiryController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('inquiries.store');

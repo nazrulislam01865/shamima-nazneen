@@ -111,7 +111,7 @@
                 <?php $__currentLoopData = $recentWorks; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $work): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <a href="<?php echo e(route('admin.works.edit', $work)); ?>" style="display:flex;gap:12px;align-items:center;text-decoration:none;padding-bottom:12px;border-bottom:1px solid #eeeae2">
                         <?php if($work->image_url): ?><img src="<?php echo e($work->image_url); ?>" alt="" style="width:62px;height:46px;object-fit:cover;border-radius:8px"><?php endif; ?>
-                        <span><strong style="display:block;font-size:13px"><?php echo e($work->title); ?></strong><small style="color:#71736b"><?php echo e($work->category?->name); ?> · <?php echo e($work->year); ?></small></span>
+                        <span><strong style="display:block;font-size:13px"><?php echo e($work->title); ?></strong><small style="color:#71736b"><?php echo e(collect([$work->category?->name, $work->year])->filter()->join(' · ') ?: 'Work entry'); ?></small></span>
                     </a>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
             </div>

@@ -12,8 +12,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?php echo e(asset('assets/css/'.trim($__env->yieldContent('page_css', 'home')).'.css')); ?>">
-    <link rel="stylesheet" href="<?php echo e(asset('assets/css/site-overrides.css')); ?>">
+    <?php
+        $pageCssFile = 'assets/css/'.trim($__env->yieldContent('page_css', 'home')).'.css';
+        $pageCssVersion = is_file(public_path($pageCssFile)) ? filemtime(public_path($pageCssFile)) : time();
+        $overrideCssVersion = is_file(public_path('assets/css/site-overrides.css')) ? filemtime(public_path('assets/css/site-overrides.css')) : time();
+        $siteJsVersion = is_file(public_path('assets/js/site.js')) ? filemtime(public_path('assets/js/site.js')) : time();
+    ?>
+    <link rel="stylesheet" href="<?php echo e(asset($pageCssFile)); ?>?v=<?php echo e($pageCssVersion); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('assets/css/site-overrides.css')); ?>?v=<?php echo e($overrideCssVersion); ?>">
     <?php echo $__env->yieldPushContent('styles'); ?>
 </head>
 <body data-image-fallback-text="<?php echo e($siteSettings->image_fallback_text ?: 'Image is not available.'); ?>">
@@ -42,7 +48,7 @@
 
     <?php echo $__env->make('frontend.partials.footer', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
-    <script src="<?php echo e(asset('assets/js/site.js')); ?>" defer></script>
+    <script src="<?php echo e(asset('assets/js/site.js')); ?>?v=<?php echo e($siteJsVersion); ?>" defer></script>
     <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 </html>

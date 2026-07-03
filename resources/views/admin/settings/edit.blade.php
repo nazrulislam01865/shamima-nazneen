@@ -5,19 +5,23 @@
 @section('page_context', 'General Settings')
 
 @section('content')
-<x-admin.page-header title="Site Identity & SEO" description="Control the website identity, logo, favicon, contact details, Profiles & Media card links, footer, and search metadata." />
+<x-admin.page-header title="Site Identity & SEO" description="Control the website identity, header logo, footer logo, contact background image, favicon, contact details, Profiles & Media card links, footer, and search metadata." />
 
 <form class="admin-form" action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data" data-disable-on-submit>
     @csrf
     @method('PUT')
 
     <section class="form-section">
-        <div class="form-section-heading"><h2>Brand identity</h2><p>Upload the official logo and browser favicon. Both can be replaced at any time.</p></div>
+        <div class="form-section-heading"><h2>Brand identity</h2><p>Upload the header logo, optional footer logo, contact section background, and browser favicon. Each can be replaced separately.</p></div>
         <div class="form-grid">
             <x-admin.input name="site_name" label="Website name" :value="$settings->site_name" required placeholder="Example: Shamima Nazneen" />
             <x-admin.input name="tagline" label="Professional tagline" :value="$settings->tagline" placeholder="Example: Actress, director, and theatre personality" />
-            <div class="full"><x-admin.media-library-select name="logo_media_id" label="Choose logo from Image Gallery" :current-path="$settings->logo_path" /></div>
-            <div class="full"><x-admin.image-upload name="logo" label="Or upload a new website logo" :current="$settings->logo_url" remove-name="remove_logo" help="PNG, JPG, or WEBP. A new upload is automatically added to Image Gallery." /></div>
+            <div class="full"><x-admin.media-library-select name="logo_media_id" label="Choose header logo from Image Gallery" :current-path="$settings->logo_path" /></div>
+            <div class="full"><x-admin.image-upload name="logo" label="Or upload a new header logo" :current="$settings->logo_url" remove-name="remove_logo" help="PNG, JPG, or WEBP. A new upload is automatically added to Image Gallery." /></div>
+            <div class="full"><x-admin.media-library-select name="footer_logo_media_id" label="Choose footer logo from Image Gallery" :current-path="$settings->footer_logo_path" /></div>
+            <div class="full"><x-admin.image-upload name="footer_logo" label="Or upload a new footer logo" :current="\App\Support\Media::url($settings->footer_logo_path)" remove-name="remove_footer_logo" help="Optional. If empty, the footer uses the header logo. PNG, JPG, or WEBP." /></div>
+            <div class="full"><x-admin.media-library-select name="contact_background_media_id" label="Choose contact background from Image Gallery" :current-path="$settings->contact_background_path" /></div>
+            <div class="full"><x-admin.image-upload name="contact_background" label="Or upload a new contact background image" :current="$settings->contact_background_url" remove-name="remove_contact_background" help="Used behind the Official Contact form. If empty, the website uses the default background. JPG, PNG, or WEBP." /></div>
             <div class="full"><x-admin.media-library-select name="favicon_media_id" label="Choose favicon from Image Gallery" :current-path="$settings->favicon_path" /></div>
             <div class="full"><x-admin.image-upload name="favicon" label="Or upload a new browser favicon" :current="$settings->favicon_url" remove-name="remove_favicon" help="PNG, ICO, WEBP, or JPG. A new upload is automatically added to Image Gallery." /></div>
         </div>

@@ -57,6 +57,8 @@ trait HandlesUploads
             ['works', 'image_path'],
             ['events', 'image_path'],
             ['site_settings', 'logo_path'],
+            ['site_settings', 'footer_logo_path'],
+            ['site_settings', 'contact_background_path'],
             ['site_settings', 'favicon_path'],
             ['menu_items', 'icon_path'],
         ];

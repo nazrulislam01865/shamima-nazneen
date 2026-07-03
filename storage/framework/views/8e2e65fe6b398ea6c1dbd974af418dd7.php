@@ -3,15 +3,16 @@
     $footerFollowLinks = collect($siteSettings->profile_card_links ?? [])
         ->filter(fn ($link) => filled($link['title'] ?? null) && filled($link['url'] ?? null))
         ->values();
-    $hasLogo = filled($siteSettings->logo_url);
+    $footerLogoUrl = $siteSettings->footer_logo_url;
+    $hasFooterLogo = filled($footerLogoUrl);
 ?>
 <footer>
     <div class="container">
         <div class="footer-grid">
             <div>
-                <a class="brand footer-brand <?php echo e($hasLogo ? 'brand-logo-only' : ''); ?>" href="<?php echo e(route('home')); ?>" aria-label="<?php echo e($siteSettings->site_name); ?> home">
-                    <?php if($hasLogo): ?>
-                        <img class="site-logo-img footer-logo-img" src="<?php echo e($siteSettings->logo_url); ?>" alt="<?php echo e($siteSettings->site_name); ?> logo">
+                <a class="brand footer-brand <?php echo e($hasFooterLogo ? 'brand-logo-only' : ''); ?>" href="<?php echo e(route('home')); ?>" aria-label="<?php echo e($siteSettings->site_name); ?> home">
+                    <?php if($hasFooterLogo): ?>
+                        <img class="site-logo-img footer-logo-img" src="<?php echo e($footerLogoUrl); ?>" alt="<?php echo e($siteSettings->site_name); ?> footer logo">
                     <?php else: ?>
                         <span class="brand-mark">
                             <?php echo e(mb_substr($siteSettings->site_name ?: 'S', 0, 1)); ?>

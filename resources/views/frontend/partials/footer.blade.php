@@ -3,15 +3,16 @@
     $footerFollowLinks = collect($siteSettings->profile_card_links ?? [])
         ->filter(fn ($link) => filled($link['title'] ?? null) && filled($link['url'] ?? null))
         ->values();
-    $hasLogo = filled($siteSettings->logo_url);
+    $footerLogoUrl = $siteSettings->footer_logo_url;
+    $hasFooterLogo = filled($footerLogoUrl);
 @endphp
 <footer>
     <div class="container">
         <div class="footer-grid">
             <div>
-                <a class="brand footer-brand {{ $hasLogo ? 'brand-logo-only' : '' }}" href="{{ route('home') }}" aria-label="{{ $siteSettings->site_name }} home">
-                    @if($hasLogo)
-                        <img class="site-logo-img footer-logo-img" src="{{ $siteSettings->logo_url }}" alt="{{ $siteSettings->site_name }} logo">
+                <a class="brand footer-brand {{ $hasFooterLogo ? 'brand-logo-only' : '' }}" href="{{ route('home') }}" aria-label="{{ $siteSettings->site_name }} home">
+                    @if($hasFooterLogo)
+                        <img class="site-logo-img footer-logo-img" src="{{ $footerLogoUrl }}" alt="{{ $siteSettings->site_name }} footer logo">
                     @else
                         <span class="brand-mark">
                             {{ mb_substr($siteSettings->site_name ?: 'S', 0, 1) }}

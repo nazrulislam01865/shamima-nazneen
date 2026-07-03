@@ -129,6 +129,13 @@
                                          data-credit="{{ mb_strtolower($work->credit ?? '') }}"
                                          data-platform="{{ mb_strtolower($work->platform ?? '') }}">
                                         <div class="credit-year">{{ $work->year ?: '—' }}</div>
+                                        <div class="credit-thumb {{ $work->image_url ? '' : 'credit-thumb-empty' }}">
+                                            @if($work->image_url)
+                                                <img src="{{ $work->image_url }}" alt="{{ \App\Support\MediaLibrary::altTextForPath($work->image_path, $work->title) }}" loading="lazy" data-fallback-text="{{ \App\Support\MediaLibrary::fallbackTextForPath($work->image_path, $siteSettings->image_fallback_text) }}">
+                                            @else
+                                                <span class="media-fallback is-visible">{{ \App\Support\MediaLibrary::fallbackTextForPath($work->image_path, $siteSettings->image_fallback_text) }}</span>
+                                            @endif
+                                        </div>
                                         <div class="credit-title">
                                             <h3>{{ $work->title }}</h3>
                                             <p>{{ \Illuminate\Support\Str::limit(strip_tags($work->short_description), 135) }}</p>

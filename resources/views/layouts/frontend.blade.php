@@ -12,8 +12,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/css/'.trim($__env->yieldContent('page_css', 'home')).'.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/site-overrides.css') }}">
+    @php
+        $pageCssFile = 'assets/css/'.trim($__env->yieldContent('page_css', 'home')).'.css';
+        $pageCssVersion = is_file(public_path($pageCssFile)) ? filemtime(public_path($pageCssFile)) : time();
+        $overrideCssVersion = is_file(public_path('assets/css/site-overrides.css')) ? filemtime(public_path('assets/css/site-overrides.css')) : time();
+        $siteJsVersion = is_file(public_path('assets/js/site.js')) ? filemtime(public_path('assets/js/site.js')) : time();
+    @endphp
+    <link rel="stylesheet" href="{{ asset($pageCssFile) }}?v={{ $pageCssVersion }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/site-overrides.css') }}?v={{ $overrideCssVersion }}">
     @stack('styles')
 </head>
 <body data-image-fallback-text="{{ $siteSettings->image_fallback_text ?: 'Image is not available.' }}">
@@ -42,7 +48,7 @@
 
     @include('frontend.partials.footer')
 
-    <script src="{{ asset('assets/js/site.js') }}" defer></script>
+    <script src="{{ asset('assets/js/site.js') }}?v={{ $siteJsVersion }}" defer></script>
     @stack('scripts')
 </body>
 </html>

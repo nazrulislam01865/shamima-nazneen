@@ -31,8 +31,18 @@ class SiteSetting extends Model
         return Media::url($this->logo_path);
     }
 
+    public function getFooterLogoUrlAttribute(): ?string
+    {
+        return Media::url($this->footer_logo_path ?: $this->logo_path);
+    }
+
     public function getFaviconUrlAttribute(): ?string
     {
         return Media::url($this->favicon_path);
+    }
+
+    public function getContactBackgroundUrlAttribute(): ?string
+    {
+        return Media::url($this->contact_background_path);
     }
 }

@@ -5,14 +5,14 @@
 <?php $__env->startSection('content'); ?>
 <?php if (isset($component)) { $__componentOriginalcb19cb35a534439097b02b8af91726ee = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalcb19cb35a534439097b02b8af91726ee = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.admin.page-header','data' => ['title' => 'Site Identity & SEO','description' => 'Control the website identity, logo, favicon, contact details, Profiles & Media card links, footer, and search metadata.']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.admin.page-header','data' => ['title' => 'Site Identity & SEO','description' => 'Control the website identity, header logo, footer logo, contact background image, favicon, contact details, Profiles & Media card links, footer, and search metadata.']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('admin.page-header'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['title' => 'Site Identity & SEO','description' => 'Control the website identity, logo, favicon, contact details, Profiles & Media card links, footer, and search metadata.']); ?>
+<?php $component->withAttributes(['title' => 'Site Identity & SEO','description' => 'Control the website identity, header logo, footer logo, contact background image, favicon, contact details, Profiles & Media card links, footer, and search metadata.']); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginalcb19cb35a534439097b02b8af91726ee)): ?>
@@ -29,7 +29,7 @@
     <?php echo method_field('PUT'); ?>
 
     <section class="form-section">
-        <div class="form-section-heading"><h2>Brand identity</h2><p>Upload the official logo and browser favicon. Both can be replaced at any time.</p></div>
+        <div class="form-section-heading"><h2>Brand identity</h2><p>Upload the header logo, optional footer logo, contact section background, and browser favicon. Each can be replaced separately.</p></div>
         <div class="form-grid">
             <?php if (isset($component)) { $__componentOriginal187e7f8ae725d0d7c586a97e85953c03 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal187e7f8ae725d0d7c586a97e85953c03 = $attributes; } ?>
@@ -73,7 +73,7 @@
 <?php endif; ?>
             <div class="full"><?php if (isset($component)) { $__componentOriginalb8b08ac0decf1f19f62a9c23517ed2bd = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalb8b08ac0decf1f19f62a9c23517ed2bd = $attributes; } ?>
-<?php $component = App\View\Components\Admin\MediaLibrarySelect::resolve(['name' => 'logo_media_id','label' => 'Choose logo from Image Gallery','currentPath' => $settings->logo_path] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = App\View\Components\Admin\MediaLibrarySelect::resolve(['name' => 'logo_media_id','label' => 'Choose header logo from Image Gallery','currentPath' => $settings->logo_path] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('admin.media-library-select'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
@@ -93,14 +93,94 @@
 <?php endif; ?></div>
             <div class="full"><?php if (isset($component)) { $__componentOriginalbcb09694e99f778f583a494749959515 = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginalbcb09694e99f778f583a494749959515 = $attributes; } ?>
-<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.admin.image-upload','data' => ['name' => 'logo','label' => 'Or upload a new website logo','current' => $settings->logo_url,'removeName' => 'remove_logo','help' => 'PNG, JPG, or WEBP. A new upload is automatically added to Image Gallery.']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.admin.image-upload','data' => ['name' => 'logo','label' => 'Or upload a new header logo','current' => $settings->logo_url,'removeName' => 'remove_logo','help' => 'PNG, JPG, or WEBP. A new upload is automatically added to Image Gallery.']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
 <?php $component->withName('admin.image-upload'); ?>
 <?php if ($component->shouldRender()): ?>
 <?php $__env->startComponent($component->resolveView(), $component->data()); ?>
 <?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
 <?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
 <?php endif; ?>
-<?php $component->withAttributes(['name' => 'logo','label' => 'Or upload a new website logo','current' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute($settings->logo_url),'remove-name' => 'remove_logo','help' => 'PNG, JPG, or WEBP. A new upload is automatically added to Image Gallery.']); ?>
+<?php $component->withAttributes(['name' => 'logo','label' => 'Or upload a new header logo','current' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute($settings->logo_url),'remove-name' => 'remove_logo','help' => 'PNG, JPG, or WEBP. A new upload is automatically added to Image Gallery.']); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginalbcb09694e99f778f583a494749959515)): ?>
+<?php $attributes = $__attributesOriginalbcb09694e99f778f583a494749959515; ?>
+<?php unset($__attributesOriginalbcb09694e99f778f583a494749959515); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginalbcb09694e99f778f583a494749959515)): ?>
+<?php $component = $__componentOriginalbcb09694e99f778f583a494749959515; ?>
+<?php unset($__componentOriginalbcb09694e99f778f583a494749959515); ?>
+<?php endif; ?></div>
+            <div class="full"><?php if (isset($component)) { $__componentOriginalb8b08ac0decf1f19f62a9c23517ed2bd = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginalb8b08ac0decf1f19f62a9c23517ed2bd = $attributes; } ?>
+<?php $component = App\View\Components\Admin\MediaLibrarySelect::resolve(['name' => 'footer_logo_media_id','label' => 'Choose footer logo from Image Gallery','currentPath' => $settings->footer_logo_path] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('admin.media-library-select'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\App\View\Components\Admin\MediaLibrarySelect::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginalb8b08ac0decf1f19f62a9c23517ed2bd)): ?>
+<?php $attributes = $__attributesOriginalb8b08ac0decf1f19f62a9c23517ed2bd; ?>
+<?php unset($__attributesOriginalb8b08ac0decf1f19f62a9c23517ed2bd); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginalb8b08ac0decf1f19f62a9c23517ed2bd)): ?>
+<?php $component = $__componentOriginalb8b08ac0decf1f19f62a9c23517ed2bd; ?>
+<?php unset($__componentOriginalb8b08ac0decf1f19f62a9c23517ed2bd); ?>
+<?php endif; ?></div>
+            <div class="full"><?php if (isset($component)) { $__componentOriginalbcb09694e99f778f583a494749959515 = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginalbcb09694e99f778f583a494749959515 = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.admin.image-upload','data' => ['name' => 'footer_logo','label' => 'Or upload a new footer logo','current' => \App\Support\Media::url($settings->footer_logo_path),'removeName' => 'remove_footer_logo','help' => 'Optional. If empty, the footer uses the header logo. PNG, JPG, or WEBP.']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('admin.image-upload'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['name' => 'footer_logo','label' => 'Or upload a new footer logo','current' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute(\App\Support\Media::url($settings->footer_logo_path)),'remove-name' => 'remove_footer_logo','help' => 'Optional. If empty, the footer uses the header logo. PNG, JPG, or WEBP.']); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginalbcb09694e99f778f583a494749959515)): ?>
+<?php $attributes = $__attributesOriginalbcb09694e99f778f583a494749959515; ?>
+<?php unset($__attributesOriginalbcb09694e99f778f583a494749959515); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginalbcb09694e99f778f583a494749959515)): ?>
+<?php $component = $__componentOriginalbcb09694e99f778f583a494749959515; ?>
+<?php unset($__componentOriginalbcb09694e99f778f583a494749959515); ?>
+<?php endif; ?></div>
+            <div class="full"><?php if (isset($component)) { $__componentOriginalb8b08ac0decf1f19f62a9c23517ed2bd = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginalb8b08ac0decf1f19f62a9c23517ed2bd = $attributes; } ?>
+<?php $component = App\View\Components\Admin\MediaLibrarySelect::resolve(['name' => 'contact_background_media_id','label' => 'Choose contact background from Image Gallery','currentPath' => $settings->contact_background_path] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('admin.media-library-select'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\App\View\Components\Admin\MediaLibrarySelect::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginalb8b08ac0decf1f19f62a9c23517ed2bd)): ?>
+<?php $attributes = $__attributesOriginalb8b08ac0decf1f19f62a9c23517ed2bd; ?>
+<?php unset($__attributesOriginalb8b08ac0decf1f19f62a9c23517ed2bd); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginalb8b08ac0decf1f19f62a9c23517ed2bd)): ?>
+<?php $component = $__componentOriginalb8b08ac0decf1f19f62a9c23517ed2bd; ?>
+<?php unset($__componentOriginalb8b08ac0decf1f19f62a9c23517ed2bd); ?>
+<?php endif; ?></div>
+            <div class="full"><?php if (isset($component)) { $__componentOriginalbcb09694e99f778f583a494749959515 = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginalbcb09694e99f778f583a494749959515 = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.admin.image-upload','data' => ['name' => 'contact_background','label' => 'Or upload a new contact background image','current' => $settings->contact_background_url,'removeName' => 'remove_contact_background','help' => 'Used behind the Official Contact form. If empty, the website uses the default background. JPG, PNG, or WEBP.']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('admin.image-upload'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['name' => 'contact_background','label' => 'Or upload a new contact background image','current' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute($settings->contact_background_url),'remove-name' => 'remove_contact_background','help' => 'Used behind the Official Contact form. If empty, the website uses the default background. JPG, PNG, or WEBP.']); ?>
 <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginalbcb09694e99f778f583a494749959515)): ?>
