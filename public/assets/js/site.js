@@ -4,6 +4,68 @@
   const body = document.body;
   const defaultImageFallback = body.dataset.imageFallbackText || 'Image is not available.';
 
+
+  const pageTransitionLoader = document.getElementById('pageTransitionLoader');
+  const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+  const showPageTransitionLoader = () => {
+    if (!pageTransitionLoader) return;
+    pageTransitionLoader.classList.add('is-active');
+    pageTransitionLoader.setAttribute('aria-hidden', 'false');
+    body.classList.add('page-transition-navigating');
+  };
+
+  const hidePageTransitionLoader = () => {
+    if (!pageTransitionLoader) return;
+    pageTransitionLoader.classList.remove('is-active');
+    pageTransitionLoader.setAttribute('aria-hidden', 'true');
+    body.classList.remove('page-transition-navigating');
+  };
+
+  window.addEventListener('pageshow', hidePageTransitionLoader);
+
+  const shouldShowPageTransition = (link, event) => {
+    if (!link || event.defaultPrevented) return false;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return false;
+    if (link.target && link.target !== '_self') return false;
+    if (link.hasAttribute('download') || link.dataset.noPageTransition !== undefined) return false;
+
+    const href = link.getAttribute('href') || '';
+    if (!href || href === '#' || href.startsWith('#') || href.startsWith('javascript:')) return false;
+    if (href.startsWith('mailto:') || href.startsWith('tel:')) return false;
+
+    let linkUrl;
+    let currentUrl;
+    try {
+      linkUrl = new URL(link.href, window.location.href);
+      currentUrl = new URL(window.location.href);
+    } catch (_) {
+      return false;
+    }
+
+    if (linkUrl.origin !== currentUrl.origin) return false;
+
+    const samePageHashOnly = linkUrl.pathname === currentUrl.pathname
+      && linkUrl.search === currentUrl.search
+      && Boolean(linkUrl.hash);
+    if (samePageHashOnly) return false;
+
+    return true;
+  };
+
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (!shouldShowPageTransition(link, event)) return;
+
+    event.preventDefault();
+    showPageTransitionLoader();
+
+    const delay = prefersReducedMotion() ? 0 : 180;
+    window.setTimeout(() => {
+      window.location.href = link.href;
+    }, delay);
+  });
+
   const cssEscape = (value) => {
     if (window.CSS?.escape) return window.CSS.escape(String(value));
     return String(value).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
@@ -535,6 +597,7 @@
     if (!(form instanceof HTMLFormElement)) return;
     if (event.defaultPrevented || !form.checkValidity()) return;
 
+    showPageTransitionLoader();
     const submitter = event.submitter || form.querySelector('button[type="submit"], input[type="submit"], .btn[type="submit"]');
     makeButtonBusy(submitter);
   });

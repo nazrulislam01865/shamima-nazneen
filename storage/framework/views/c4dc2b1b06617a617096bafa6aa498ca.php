@@ -23,6 +23,17 @@
     <?php echo $__env->yieldPushContent('styles'); ?>
 </head>
 <body data-image-fallback-text="<?php echo e($siteSettings->image_fallback_text ?: 'Image is not available.'); ?>">
+    <div class="page-transition-loader" id="pageTransitionLoader" aria-hidden="true">
+        <div class="page-transition-loader-content">
+            <div class="page-transition-loader-mark" aria-hidden="true">
+                <div class="page-transition-loader-ring"></div>
+                <div class="page-transition-loader-dot"></div>
+            </div>
+            <p class="page-transition-loader-title">Loading</p>
+            <p class="page-transition-loader-text">Please wait a moment</p>
+        </div>
+    </div>
+
     <?php echo $__env->make('frontend.partials.header', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
     <?php if(session('success')): ?>

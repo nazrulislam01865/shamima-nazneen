@@ -23,6 +23,17 @@
     @stack('styles')
 </head>
 <body data-image-fallback-text="{{ $siteSettings->image_fallback_text ?: 'Image is not available.' }}">
+    <div class="page-transition-loader" id="pageTransitionLoader" aria-hidden="true">
+        <div class="page-transition-loader-content">
+            <div class="page-transition-loader-mark" aria-hidden="true">
+                <div class="page-transition-loader-ring"></div>
+                <div class="page-transition-loader-dot"></div>
+            </div>
+            <p class="page-transition-loader-title">Loading</p>
+            <p class="page-transition-loader-text">Please wait a moment</p>
+        </div>
+    </div>
+
     @include('frontend.partials.header')
 
     @if(session('success'))
